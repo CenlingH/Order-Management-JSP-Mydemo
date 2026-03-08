@@ -30,6 +30,7 @@ public class LoginServlet extends HttpServlet {
             request.setAttribute("errorMessage", errorMessage);
             session.removeAttribute("errorMessage");
         }
+        // display the login page (and check any errors by the way)
         request.getRequestDispatcher("/WEB-INF/login.jsp").include(request, response);
     }
 
@@ -38,7 +39,24 @@ public class LoginServlet extends HttpServlet {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
 
-        UserDto userDto = userService.loginUser(email, password);
-        //TODO: what to do after validate user's credential?
+        UserDto userDto = userService.loginUser(email, password); //Go to the database to check this user
+        // CenlingH：
+        if (userDto != null) {
+            // login success
+            HttpSession session = request.getSession();
+            // Store the logged-in user in the session to maintain the user's login state across requests (see more about the definition of session)
+            session.setAttribute("user", userDto);
+
+            // redirect to order list page
+            response.sendRedirect(request.getContextPath() +"/order/list");
+
+        } else {
+            // login failed
+            HttpSession session = request.getSession();
+            session.setAttribute("errorMessage", "Invalid email or password");
+
+            response.sendRedirect(request.getContextPath() + "/login");
+        }
+
     }
 }

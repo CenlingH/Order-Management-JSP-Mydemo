@@ -17,7 +17,7 @@
 <div class="container">
   <h2>Create Order</h2>
 
-  <form action="" method="post">
+  <form action="${pageContext.request.contextPath}/order/create" method="post">
 
     <div class="form-group">
       <label for="user">User:</label>
